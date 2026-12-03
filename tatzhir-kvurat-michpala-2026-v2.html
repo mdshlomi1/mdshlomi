@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>תצהיר קבורת מכפלה - מועצה דתית שלומי (2026)</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --accent: #25d366;
+      --border: #cbd5e1;
+      --bg: #f1f5f9;
+      --text: #0f172a;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      direction: rtl;
+      line-height: 1.55;
+      padding-bottom: 100px;
+    }
+
+    .top-bar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .top-bar-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .btn-share-link {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .page-wrapper {
+      max-width: 800px;
+      margin: 16px auto;
+      padding: 0 12px;
+    }
+
+    .document-sheet {
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      padding: 28px 24px;
+      position: relative;
+    }
+
+    .bsd {
+      text-align: left;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+
+    .council-header {
+      text-align: center;
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 10px;
+    }
+
+    .council-header h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.3px;
+    }
+
+    .doc-title {
+      text-align: center;
+      font-size: 20px;
+      font-weight: 800;
+      text-decoration: underline;
+      margin: 14px 0 18px 0;
+      color: #000;
+    }
+
+    .inline-field-group {
+      margin-bottom: 12px;
+      font-size: 15.5px;
+      line-height: 2.1;
+    }
+
+    .input-inline {
+      border: none;
+      border-bottom: 1.5px solid #475569;
+      background: #f8fafc;
+      padding: 2px 6px;
+      font-size: 15px;
+      font-family: inherit;
+      color: #000;
+      border-radius: 3px 3px 0 0;
+      min-width: 130px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .input-inline:focus {
+      outline: none;
+      border-bottom: 2px solid #2563eb;
+      background: #eff6ff;
+    }
+
+    .input-wide {
+      min-width: 190px;
+    }
+
+    .input-short {
+      min-width: 110px;
+    }
+
+    .choice-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 14px 0;
+      font-size: 15px;
+    }
+
+    .choice-buttons {
+      display: inline-flex;
+      gap: 10px;
+      margin-top: 8px;
+      align-items: center;
+    }
+
+    .choice-btn {
+      border: 2px solid #64748b;
+      background: #fff;
+      color: #1e293b;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 5px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .choice-btn.selected {
+      border-color: #1d4ed8;
+      background: #1d4ed8;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.3);
+    }
+
+    .terms-list {
+      margin: 12px 0;
+      padding-right: 20px;
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+
+    .terms-list li {
+      margin-bottom: 8px;
+    }
+
+    .highlight-bank {
+      background: #f8fafc;
+      border-right: 3px solid var(--primary);
+      padding: 6px 10px;
+      margin: 6px 0;
+      font-weight: 700;
+    }
+
+    .double-burial-note {
+      background: #fefce8;
+      border: 1px solid #fde047;
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin: 10px 0;
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+
+    .bottom-fields-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+      margin-bottom: 14px;
+    }
+
+    .field-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-block label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .input-box {
+      width: 100%;
+      border: 1.5px solid #94a3b8;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 15px;
+      font-family: inherit;
+      background: #ffffff;
+      color: #000;
+    }
+
+    .input-box:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+    }
+
+    .sig-section {
+      margin-top: 14px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      padding: 12px;
+      background: #f8fafc;
+    }
+
+    .sig-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .sig-label {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: #0f172a;
+    }
+
+    .sig-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-mini {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #334155;
+    }
+
+    .btn-mini:active {
+      background: #e2e8f0;
+    }
+
+    .canvas-container {
+      width: 100%;
+      height: 140px;
+      background: #ffffff;
+      border: 1.5px dashed #64748b;
+      border-radius: 6px;
+      position: relative;
+      touch-action: none;
+      overflow: hidden;
+    }
+
+    canvas.sig-canvas {
+      display: block;
+      width: 100%;
+      height: 140px;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .sig-hint {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 4px;
+    }
+
+    .witness-box {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed #cbd5e1;
+    }
+
+    .condolence-footer {
+      text-align: center;
+      margin-top: 18px;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--primary);
+    }
+
+    .office-footer {
+      text-align: center;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 12.5px;
+      color: #475569;
+    }
+
+    .floating-actions {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      z-index: 100;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.08);
+    }
+
+    .btn-main {
+      flex: 1;
+      max-width: 260px;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s;
+    }
+
+    .btn-main:active {
+      transform: scale(0.98);
+    }
+
+    .btn-pdf {
+      background: #1e293b;
+      color: #ffffff;
+    }
+
+    .btn-wa {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .status-toast {
+      position: fixed;
+      top: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      z-index: 200;
+      display: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      text-align: center;
+      max-width: 90%;
+    }
+
+    /* PDF Export Mode */
+    .pdf-export-mode {
+      padding: 16px 20px !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      font-size: 13px !important;
+      line-height: 1.4 !important;
+    }
+
+    .pdf-export-mode .council-header h1 {
+      font-size: 22px !important;
+    }
+
+    .pdf-export-mode .doc-title {
+      font-size: 17px !important;
+      margin: 8px 0 10px 0 !important;
+    }
+
+    .pdf-export-mode .inline-field-group {
+      font-size: 13.5px !important;
+      line-height: 1.75 !important;
+      margin-bottom: 6px !important;
+    }
+
+    .pdf-export-mode .no-print {
+      display: none !important;
+    }
+
+    .pdf-export-mode .input-inline,
+    .pdf-export-mode .input-box {
+      border: none !important;
+      border-bottom: 1px solid #000 !important;
+      background: transparent !important;
+      border-radius: 0 !important;
+      padding: 0 4px !important;
+      font-weight: 700 !important;
+      font-size: 13.5px !important;
+    }
+
+    .pdf-export-mode .canvas-container {
+      border: 1px solid #94a3b8 !important;
+      height: 95px !important;
+    }
+
+    .pdf-export-mode canvas.sig-canvas {
+      height: 95px !important;
+    }
+
+    .pdf-export-mode .sig-section {
+      padding: 8px !important;
+      margin-top: 8px !important;
+      background: #fff !important;
+    }
+
+    .pdf-export-mode .terms-list {
+      font-size: 12.5px !important;
+      line-height: 1.45 !important;
+      margin: 6px 0 !important;
+    }
+
+    .pdf-export-mode .terms-list li {
+      margin-bottom: 4px !important;
+    }
+
+    @media (max-width: 600px) {
+      .document-sheet {
+        padding: 18px 14px;
+      }
+      .council-header h1 {
+        font-size: 24px;
+      }
+      .bottom-fields-grid {
+        grid-template-columns: 1fr;
+      }
+      .input-inline {
+        min-width: 110px;
+        max-width: 100%;
+      }
+    }
+  </style>
+
+<meta name="NetsparkQuiltingResult" total-length="26738" removed="0" rules-found="w3390,w2655,w3789,w5418,w2577,w342,w9429,w11756,w3012,w30660,w30183,w21217,w30661,w30581,w16819,w17345,w30220,w30176,w3829,w6563,w3836,w3837,w6223,w6471,w3830,w3205" />
+</head>
+<body>
+
+  <div class="top-bar no-print">
+    <span class="top-bar-title">טופס דיגיטלי למילוי וחתימה</span>
+    <button type="button" class="btn-share-link" onclick="shareFormLink()">
+      <span>📤</span> שלח קישור לטופס בוואטסאפ
+    </button>
+  </div>
+
+  <div id="statusToast" class="status-toast"></div>
+
+  <div class="page-wrapper">
+    <div id="documentSheet" class="document-sheet">
+      <div class="bsd">בס"ד</div>
+
+      <div class="council-header">
+        <h1>מועצה דתית שלומי</h1>
+      </div>
+
+      <div class="doc-title">תצהיר קבורת מכפלה</div>
+
+      <div class="inline-field-group">
+        אני הח"מ:
+        <input type="text" id="declarantName" class="input-inline input-wide" placeholder="שם פרטי ומשפחה" />
+        ת.ז:
+        <input type="text" id="declarantId" class="input-inline input-short" inputmode="numeric" maxlength="9" placeholder="מספר ת.ז" />
+        <br />
+        קרבה לנפטר/ת:
+        <input type="text" id="relation" class="input-inline input-short" placeholder="לדוגמה: בן / בת / בן זוג" />
+        , הנני מבקש לקבור את המנוח/ה:
+        <input type="text" id="deceasedName" class="input-inline input-wide" placeholder="שם המנוח/ה" />
+        <br />
+        ת.ז:
+        <input type="text" id="deceasedId" class="input-inline input-short" inputmode="numeric" maxlength="9" placeholder="ת.ז נפטר/ת" />
+        תאריך פטירה:
+        <input type="date" id="deathDate" class="input-inline" />
+        , בקבורת מכפלה בבית העלמין שלומי.
+      </div>
+
+      <div class="double-burial-note">
+        קבורת מכפלה כוללת שתי קומות קבורה באותה חלקה: קבר תחתון וקבר עליון.
+      </div>
+
+      <div class="choice-box">
+        <div>
+          * מעוניין לרכוש בתשלום קבר בחיים – לבן/בת הזוג של הנפטר/ת או בן משפחה – בקבורת מכפלה בלבד:
+        </div>
+        <div class="choice-buttons">
+          <button type="button" id="btnYes" class="choice-btn" onclick="selectChoice('כן')">כן</button>
+          <span>/</span>
+          <button type="button" id="btnNo" class="choice-btn" onclick="selectChoice('לא')">לא</button>
+          <span class="no-print" style="font-size: 13px; color: #64748b;">[נא לבחור תשובה]</span>
+        </div>
+        <input type="hidden" id="purchaseChoice" value="" />
+      </div>
+
+      <ul class="terms-list">
+        <li>
+          במידה וכן מעוניין לרכוש, יש להגיע למועצה הדתית עד כחודש מהפטירה להסדיר את התשלום בסך:
+          <strong>3,431 ₪</strong> - לתושב שלומי, והתשלום בסך: <strong>5,147 ₪</strong> - לתושב חוץ.
+        </li>
+        <li>
+          ניתן לשלם במזומן / בשיק - במשרדי המועצה הדתית או בהעברה בנקאית עפ"י הפרטים הבאים:
+          <div class="highlight-bank">
+            בנק מזרחי, סניף 442, חשבון: 230861 ע"ש: מועצה דתית שלומי פיתוח.
+          </div>
+        </li>
+        <li>
+          נא לשלוח אסמכתא על התשלום + ת. זהות של רוכש החלקה לנייד: <strong>054-8848766</strong>
+        </li>
+        <li>
+          עפ"י החוק אין אנו מחוייבים לשמור את המקום. במידה ולא יוסדר התשלום עד 30 יום, נראה עצמינו לא מחוייבים לשמור את המקום ונהיה חופשיים למכור את החלקה או לקבור שם כל נפטר אחר.
+        </li>
+        <li>
+          נא לעדכן את קבלן המצבות כי יש לשלם למועצה הדתית אגרת ביסוס מצבה בסך: <strong>500 ₪</strong> לפני הקמת המצבה, אחרת לא ינתן אישור להקמת המצבה.
+        </li>
+        <li>
+          כמו כן, יש לעדכן את הקבלן כי הקבר הינו קבר מכפלה.
+        </li>
+        <li>
+          תעודת פטירה - משרד הפנים שולח לכתובת הנפטר עד חודש מהפטירה. [ניתן להגיש בקשה באופן מקוון באתר של משרד הפנים. התעודה תופיע גם באזור האישי הממשלתי].
+        </li>
+      </ul>
+
+      <div class="bottom-fields-grid">
+        <div class="field-block">
+          <label for="signDate">תאריך חתימה:</label>
+          <input type="date" id="signDate" class="input-box" />
+        </div>
+        <div class="field-block">
+          <label for="mobilePhone">מספר נייד:</label>
+          <input type="tel" id="mobilePhone" class="input-box" inputmode="tel" placeholder="050-0000000" />
+        </div>
+      </div>
+
+      <!-- Declarant Signature -->
+      <div class="sig-section">
+        <div class="sig-header">
+          <span class="sig-label">חתימת המצהיר/ה: <span style="color:#dc2626">*</span></span>
+          <div class="sig-actions no-print">
+            <button type="button" class="btn-mini" onclick="undoSig('declarant')">בטל קו</button>
+            <button type="button" class="btn-mini" onclick="clearSig('declarant')">נקה</button>
+          </div>
+        </div>
+        <div class="canvas-container" id="declarantCanvasBox">
+          <canvas id="declarantCanvas" class="sig-canvas"></canvas>
+        </div>
+        <div class="sig-hint no-print">חתמו בתוך המסגרת באמצעות האצבע או העכבר</div>
+      </div>
+
+      <!-- Witness / Council Approval -->
+      <div class="witness-box">
+        <div class="inline-field-group" style="margin-bottom: 8px;">
+          הנני מאשר/ת כי הנ"ל חתם. שם המאשר/ת:
+          <input type="text" id="witnessName" class="input-inline input-wide" placeholder="שם מלא (למילוי המשרד)" />
+        </div>
+
+        <div class="sig-section">
+          <div class="sig-header">
+            <span class="sig-label">חתימת מאשר/ת (אופציונלי):</span>
+            <div class="sig-actions no-print">
+              <button type="button" class="btn-mini" onclick="undoSig('witness')">בטל קו</button>
+              <button type="button" class="btn-mini" onclick="clearSig('witness')">נקה</button>
+            </div>
+          </div>
+          <div class="canvas-container" id="witnessCanvasBox">
+            <canvas id="witnessCanvas" class="sig-canvas"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="condolence-footer">
+        משתתפים בצערכם. תנוחמו מן השמיים.
+      </div>
+
+      <div class="office-footer">
+        מועצה דתית שלומי | רחוב נתן אלבז 230 ת.ד 100 מיקוד 22832 | טלפון: 04-9875247
+      </div>
+    </div>
+  </div>
+
+  <div class="floating-actions no-print">
+    <button type="button" class="btn-main btn-pdf" onclick="downloadSignedPdf()">
+      <span>📄</span> הורד קובץ PDF חתום
+    </button>
+    <button type="button" class="btn-main btn-wa" onclick="sendPdfViaWhatsApp()">
+      <span>💬</span> שלח חזרה בוואטסאפ
+    </button>
+  </div>
+
+  <script>
+    // Set default date to today
+    (function setDefaultDates() {
+      const today = new Date().toISOString().split('T')[0];
+      const signDateEl = document.getElementById('signDate');
+      if (signDateEl && !signDateEl.value) {
+        signDateEl.value = today;
+      }
+    })();
+
+    function showToast(msg, duration = 3500) {
+      const toast = document.getElementById('statusToast');
+      toast.textContent = msg;
+      toast.style.display = 'block';
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.style.display = 'none';
+      }, duration);
+    }
+
+    function selectChoice(val) {
+      document.getElementById('purchaseChoice').value = val;
+      document.getElementById('btnYes').classList.toggle('selected', val === 'כן');
+      document.getElementById('btnNo').classList.toggle('selected', val === 'לא');
+    }
+
+    // Robust Signature Pad Implementation
+    const pads = {};
+
+    function initSignaturePad(key, canvasId) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext('2d');
+      const state = {
+        canvas,
+        ctx,
+        drawing: false,
+        strokes: [],
+        currentStroke: []
+      };
+      pads[key] = state;
+
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const width = Math.max(rect.width, 280);
+        const height = 140;
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.scale(dpr, dpr);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = 2.4;
+        ctx.strokeStyle = '#0f172a';
+        redraw(key);
+      }
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: clientX - rect.left,
+          y: clientY - rect.top
+        };
+      }
+
+      function startDraw(e) {
+        e.preventDefault();
+        state.drawing = true;
+        const pos = getPos(e);
+        state.currentStroke = [pos];
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+      }
+
+      function moveDraw(e) {
+        if (!state.drawing) return;
+        e.preventDefault();
+        const pos = getPos(e);
+        state.currentStroke.push(pos);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+      }
+
+      function endDraw(e) {
+        if (!state.drawing) return;
+        if (e) e.preventDefault();
+        state.drawing = false;
+        if (state.currentStroke.length > 0) {
+          state.strokes.push(state.currentStroke);
+          state.currentStroke = [];
+        }
+      }
+
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', endDraw);
+
+      canvas.addEventListener('touchstart', startDraw, { passive: false });
+      canvas.addEventListener('touchmove', moveDraw, { passive: false });
+      canvas.addEventListener('touchend', endDraw, { passive: false });
+
+      window.addEventListener('resize', resizeCanvas);
+      setTimeout(resizeCanvas, 50);
+    }
+
+    function redraw(key) {
+      const state = pads[key];
+      if (!state) return;
+      const { canvas, ctx, strokes } = state;
+      const dpr = window.devicePixelRatio || 1;
+      ctx.clearRect(0, 0, canvas.width / dpr, canvas.height / dpr);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 2.4;
+      ctx.strokeStyle = '#0f172a';
+      for (const stroke of strokes) {
+        if (stroke.length === 0) continue;
+        ctx.beginPath();
+        ctx.moveTo(stroke[0].x, stroke[0].y);
+        for (let i = 1; i < stroke.length; i++) {
+          ctx.lineTo(stroke[i].x, stroke[i].y);
+        }
+        ctx.stroke();
+      }
+    }
+
+    function undoSig(key) {
+      const state = pads[key];
+      if (!state || state.strokes.length === 0) return;
+      state.strokes.pop();
+      redraw(key);
+    }
+
+    function clearSig(key) {
+      const state = pads[key];
+      if (!state) return;
+      state.strokes = [];
+      redraw(key);
+    }
+
+    function hasSignature(key) {
+      const state = pads[key];
+      return state && state.strokes.length > 0;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initSignaturePad('declarant', 'declarantCanvas');
+      initSignaturePad('witness', 'witnessCanvas');
+    });
+
+    function validateForm() {
+      const name = document.getElementById('declarantName').value.trim();
+      const id = document.getElementById('declarantId').value.trim();
+      const deceased = document.getElementById('deceasedName').value.trim();
+      const choice = document.getElementById('purchaseChoice').value;
+
+      if (!name) {
+        showToast('נא למלא את שם המצהיר/ה');
+        document.getElementById('declarantName').focus();
+        return false;
+      }
+      if (!id) {
+        showToast('נא למלא מספר ת.ז של המצהיר/ה');
+        document.getElementById('declarantId').focus();
+        return false;
+      }
+      if (!deceased) {
+        showToast('נא למלא את שם המנוח/ה');
+        document.getElementById('deceasedName').focus();
+        return false;
+      }
+      if (!choice) {
+        showToast('נא לבחור "כן" או "לא" לגבי רכישת קבר בחיים');
+        return false;
+      }
+      if (!hasSignature('declarant')) {
+        showToast('נא לחתום במסגרת חתימת המצהיר/ה');
+        return false;
+      }
+      return true;
+    }
+
+    async function generatePdfBlob() {
+      const sheet = document.getElementById('documentSheet');
+      sheet.classList.add('pdf-export-mode');
+
+      const opt = {
+        margin: [6, 6, 6, 6],
+        filename: 'תצהיר_קבורת_מכפלה_חתום.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      };
+
+      try {
+        const worker = html2pdf().set(opt).from(sheet);
+        const blob = await worker.outputPdf('blob');
+        return blob;
+      } finally {
+        sheet.classList.remove('pdf-export-mode');
+      }
+    }
+
+    async function downloadSignedPdf() {
+      if (!validateForm()) return;
+      showToast('מכין קובץ PDF חתום...');
+      try {
+        const blob = await generatePdfBlob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'תצהיר_קבורת_מכפלה_חתום.pdf';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('קובץ ה-PDF החתום ירד בהצלחה!');
+      } catch (err) {
+        console.error(err);
+        window.print();
+      }
+    }
+
+    async function sendPdfViaWhatsApp() {
+      if (!validateForm()) return;
+      showToast('מכין קובץ לשליחה בוואטסאפ...');
+
+      const declarantName = document.getElementById('declarantName').value.trim();
+      const deceasedName = document.getElementById('deceasedName').value.trim();
+      const phoneTarget = '972548848766';
+      const summaryText = `שלום, מצורף תצהיר קבורת מכפלה חתום.
+שם המצהיר/ה: ${declarantName}
+עבור המנוח/ה: ${deceasedName}`;
+
+      try {
+        const blob = await generatePdfBlob();
+        const file = new File([blob], 'תצהיר_קבורת_מכפלה_חתום.pdf', { type: 'application/pdf' });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: 'תצהיר קבורת מכפלה חתום',
+            text: summaryText
+          });
+          return;
+        }
+
+        // Fallback: download file + open WhatsApp chat
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'תצהיר_קבורת_מכפלה_חתום.pdf';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        showToast('הקובץ ירד למכשיר — כעת נפתח וואטסאפ לצירוף הקובץ', 4500);
+        setTimeout(() => {
+          window.open(`https://wa.me/${phoneTarget}?text=${encodeURIComponent(summaryText)}`, '_blank');
+        }, 900);
+      } catch (err) {
+        console.error(err);
+        window.open(`https://wa.me/${phoneTarget}?text=${encodeURIComponent(summaryText)}`, '_blank');
+      }
+    }
+
+    function shareFormLink() {
+      const currentUrl = window.location.href;
+      const msg = `שלום, מצורף קישור למילוי וחתימה דיגיטלית על תצהיר קבורת מכפלה - מועצה דתית שלומי:
+${currentUrl}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+  </script>
+</body>
+</html>
