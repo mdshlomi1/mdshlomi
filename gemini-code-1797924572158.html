@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>הצהרה ובקשה לקבורה בקבר מכפלה – בית העלמין שלומי</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
     * { box-sizing: border-box; letter-spacing: normal; word-spacing: normal; }
     body {
@@ -179,6 +178,26 @@
     }
     .btn-pdf { background-color: #1d4ed8; color: #ffffff; }
     .btn-whatsapp { background-color: #16a34a; color: #ffffff; }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .container {
+        box-shadow: none;
+        max-width: 100%;
+        padding: 0;
+      }
+      .sig-actions,
+      .instructions-box,
+      .actions {
+        display: none !important;
+      }
+      canvas#signature-pad {
+        border: 1px solid #cbd5e1;
+      }
+    }
   </style>
 </head>
 <body>
@@ -292,14 +311,14 @@
     <div class="instructions-box">
       <strong>חשוב לפני השליחה בוואטסאפ:</strong>
       <ol>
-        <li>לחצו קודם על <strong>הורדת הטופס החתום כ-PDF</strong> כדי לשמור את הקובץ בטלפון (בתיקיית ההורדות).</li>
+        <li>לחצו קודם על <strong>שמירה / הדפסה כ-PDF</strong> ובחרו <strong>שמירה כ-PDF</strong> (Save as PDF).</li>
         <li>לאחר מכן לחצו על <strong>שלח בוואטסאפ</strong> לפתיחת השיחה מול המועצה.</li>
-        <li>בשיחה שנפתחה, לחצו על סימן ה<strong>+</strong> או <strong>אטב הצירוף</strong> ובחרו את קובץ ה-PDF שירד.</li>
+        <li>בשיחה שנפתחה, לחצו על סימן ה<strong>+</strong> או <strong>אטב הצירוף</strong> ובחרו את קובץ ה-PDF ששמרתם.</li>
       </ol>
     </div>
 
     <div class="actions">
-      <button type="button" class="btn btn-pdf" id="download-pdf">1. הורדת הטופס החתום כ-PDF</button>
+      <button type="button" class="btn btn-pdf" id="download-pdf">1. שמירה / הדפסה כ-PDF</button>
       <a class="btn btn-whatsapp" id="send-whatsapp" target="_blank" rel="noopener"
          href="https://wa.me/972548848766?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%9E%D7%A6%D7%95%D7%A8%D7%A3%20%D7%94%D7%98%D7%95%D7%A4%D7%A1%20%D7%94%D7%97%D7%AA%D7%95%D7%9D%20%D7%9C%D7%A7%D7%91%D7%95%D7%A8%D7%94%20%D7%91%D7%A7%D7%91%D7%A8%20%D7%9E%D7%9B%D7%A4%D7%9C%D7%94.%20%D7%94%D7%95%D7%A8%D7%93%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%A7%D7%95%D7%91%D7%A5%20%D7%94-PDF%20%D7%9C%D7%98%D7%9C%D7%A4%D7%95%D7%9F%20%D7%95%D7%90%D7%A0%D7%99%20%D7%9E%D7%A6%D7%A8%D7%A3%20%D7%90%D7%95%D7%AA%D7%95%20%D7%9B%D7%A2%D7%AA.">
         2. שלח בוואטסאפ (לצירוף הקובץ שירד)
@@ -364,116 +383,10 @@
 
     const today = new Date().toISOString().split('T')[0];
     document.getElementById('signDate').value = today;
-document.getElementById('download-pdf').addEventListener('click', async () => {
-  const btn = document.getElementById('download-pdf');
-  const source = document.getElementById('pdf-content');
-  const name = (document.getElementById('deceasedName').value || 'חתום')
-    .trim()
-    .replace(/[\\/:*?"<>|]/g, '');
 
-  if (typeof html2pdf === 'undefined') {
-    alert('ספריית יצירת ה-PDF לא נטענה. רענני את הדף ונסה שוב.');
-    return;
-  }
-
-  btn.disabled = true;
-  const origBtnText = btn.textContent;
-  btn.textContent = 'מייצר PDF...';
-
-  let wrapper = null;
-  try {
-    const clone = source.cloneNode(true);
-    clone.querySelectorAll('.sig-actions').forEach(el => el.remove());
-
-    // המרת שדות טקסט/תאריך/טלפון לתיבות טקסט קבועות
-    const origInputs = Array.from(source.querySelectorAll('input:not([type="radio"])'));
-    const cloneInputs = Array.from(clone.querySelectorAll('input:not([type="radio"])'));
-    origInputs.forEach((orig, idx) => {
-      const cloned = cloneInputs[idx];
-      if (!cloned) return;
-      const valBox = document.createElement('div');
-      valBox.textContent = orig.value || '—';
-      valBox.style.padding = '8px 10px';
-      valBox.style.border = '1px solid #cbd5e1';
-      valBox.style.borderRadius = '6px';
-      valBox.style.background = '#f8fafc';
-      valBox.style.fontSize = '14px';
-      valBox.style.minHeight = '36px';
-      cloned.replaceWith(valBox);
+    document.getElementById('download-pdf').addEventListener('click', () => {
+      window.print();
     });
-
-    // המרת בחירת רדיו לטקסט ברור ב-PDF
-    const selectedRadio = source.querySelector('input[name="buyFuture"]:checked');
-    const radioGroup = clone.querySelector('.radio-group');
-    if (radioGroup) {
-      const radioText = document.createElement('div');
-      radioText.textContent = 'בחירה: ' + (selectedRadio ? selectedRadio.value : 'לא סומן');
-      radioText.style.padding = '8px 10px';
-      radioText.style.border = '1px solid #cbd5e1';
-      radioText.style.borderRadius = '6px';
-      radioText.style.background = '#f8fafc';
-      radioText.style.fontWeight = 'bold';
-      radioGroup.replaceWith(radioText);
-    }
-
-    // המרת החתימה לתמונה
-    const origCanvas = source.querySelector('#signature-pad');
-    const cloneCanvas = clone.querySelector('#signature-pad');
-    if (origCanvas && cloneCanvas) {
-      const img = document.createElement('img');
-      img.src = origCanvas.toDataURL('image/png');
-      img.style.width = '100%';
-      img.style.maxHeight = '140px';
-      img.style.objectFit = 'contain';
-      img.style.border = '1px solid #cbd5e1';
-      img.style.borderRadius = '6px';
-      img.style.background = '#ffffff';
-      cloneCanvas.replaceWith(img);
-    }
-
-    wrapper = document.createElement('div');
-    wrapper.dir = 'rtl';
-    wrapper.style.width = '794px';
-    wrapper.style.padding = '24px';
-    wrapper.style.background = '#ffffff';
-    wrapper.style.color = '#1f2937';
-    wrapper.style.fontFamily = 'Arial, "Segoe UI", sans-serif';
-    wrapper.style.position = 'fixed';
-    wrapper.style.top = '0';
-    wrapper.style.right = '0';
-    wrapper.style.opacity = '0.01';
-    wrapper.style.pointerEvents = 'none';
-    wrapper.style.zIndex = '9999';
-    wrapper.appendChild(clone);
-    document.body.appendChild(wrapper);
-
-    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-    await new Promise(r => setTimeout(r, 350));
-
-    await html2pdf().set({
-      margin: [6, 6, 6, 6],
-      filename: `tatzhir-kvurat-michpala-${name || 'signed'}.pdf`,
-      image: { type: 'jpeg', quality: 0.92 },
-      html2canvas: {
-        scale: 1,
-        useCORS: true,
-        allowTaint: true,
-        backgroundColor: '#ffffff',
-        scrollX: 0,
-        scrollY: 0,
-        width: 794,
-        windowWidth: 794
-      },
-      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-    }).from(wrapper).save();
-  } catch (err) {
-    alert('שגיאה ביצירת ה-PDF: ' + (err && err.message ? err.message : err));
-  } finally {
-    if (wrapper) wrapper.remove();
-    btn.disabled = false;
-    btn.textContent = origBtnText;
-  }
-}); 
   </script>
 </body>
 </html>
