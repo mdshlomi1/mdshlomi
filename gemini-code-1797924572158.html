@@ -364,92 +364,102 @@
 
     const today = new Date().toISOString().split('T')[0];
     document.getElementById('signDate').value = today;
+document.getElementById('download-pdf').addEventListener('click', async () => {
+  const btn = document.getElementById('download-pdf');
+  const source = document.getElementById('pdf-content');
+  const name = (document.getElementById('deceasedName').value || 'חתום').trim();
 
-    document.getElementById('download-pdf').addEventListener('click', async () => {
-      const btn = document.getElementById('download-pdf');
-      const source = document.getElementById('pdf-content');
-      const name = (document.getElementById('deceasedName').value || 'חתום').trim();
+  if (typeof html2pdf === 'undefined') {
+    alert('ספריית יצירת ה-PDF לא נטענה. רענני את הדף ונסה שוב.');
+    return;
+  }
 
-      btn.disabled = true;
-      const origBtnText = btn.textContent;
-      btn.textContent = 'מייצר PDF...';
+  btn.disabled = true;
+  const origBtnText = btn.textContent;
+  btn.textContent = 'מייצר PDF...';
 
-      let wrapper = null;
-      try {
-        const clone = source.cloneNode(true);
-        clone.querySelectorAll('.sig-actions').forEach(el => el.remove());
+  let wrapper = null;
+  try {
+    const clone = source.cloneNode(true);
+    clone.querySelectorAll('.sig-actions').forEach(el => el.remove());
 
-        const origInputs = source.querySelectorAll('input');
-        const cloneInputs = clone.querySelectorAll('input');
-        origInputs.forEach((orig, idx) => {
-          const cloned = cloneInputs[idx];
-          if (!cloned) return;
-          if (orig.type === 'radio') {
-            cloned.checked = orig.checked;
-          } else {
-            const valBox = document.createElement('div');
-            valBox.textContent = orig.value || '—';
-            valBox.style.padding = '8px 10px';
-            valBox.style.border = '1px solid #cbd5e1';
-            valBox.style.borderRadius = '6px';
-            valBox.style.background = '#f8fafc';
-            valBox.style.fontSize = '14px';
-            valBox.style.minHeight = '36px';
-            cloned.replaceWith(valBox);
-          }
-        });
-
-        const origCanvas = source.querySelector('#signature-pad');
-        const cloneCanvas = clone.querySelector('#signature-pad');
-        if (origCanvas && cloneCanvas) {
-          const img = document.createElement('img');
-          img.src = origCanvas.toDataURL('image/png');
-          img.style.width = '100%';
-          img.style.maxHeight = '140px';
-          img.style.objectFit = 'contain';
-          img.style.border = '1px solid #cbd5e1';
-          img.style.borderRadius = '6px';
-          img.style.background = '#ffffff';
-          cloneCanvas.replaceWith(img);
-        }
-
-        wrapper = document.createElement('div');
-        wrapper.dir = 'rtl';
-        wrapper.style.width = '794px';
-        wrapper.style.padding = '24px';
-        wrapper.style.background = '#ffffff';
-        wrapper.style.color = '#1f2937';
-        wrapper.style.fontFamily = 'Arial, "Segoe UI", sans-serif';
-        wrapper.style.position = 'fixed';
-        wrapper.style.top = '0';
-        wrapper.style.right = '0';
-        wrapper.style.zIndex = '-1';
-        wrapper.appendChild(clone);
-        document.body.appendChild(wrapper);
-
-        await new Promise(r => setTimeout(r, 250));
-
-        await html2pdf().set({
-          margin: [6, 6, 6, 6],
-          filename: `תצהיר-קבר-מכפלה-${name}.pdf`,
-          image: { type: 'jpeg', quality: 0.95 },
-          html2canvas: {
-            scale: 1.5,
-            useCORS: true,
-            allowTaint: true,
-            scrollX: 0,
-            scrollY: 0,
-            width: 794,
-            windowWidth: 794
-          },
-          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-        }).from(wrapper).save();
-      } finally {
-        if (wrapper) wrapper.remove();
-        btn.disabled = false;
-        btn.textContent = origBtnText;
+    const origInputs = source.querySelectorAll('input');
+    const cloneInputs = clone.querySelectorAll('input');
+    origInputs.forEach((orig, idx) => {
+      const cloned = cloneInputs[idx];
+      if (!cloned) return;
+      if (orig.type === 'radio') {
+        cloned.checked = orig.checked;
+      } else {
+        const valBox = document.createElement('div');
+        valBox.textContent = orig.value || '—';
+        valBox.style.padding = '8px 10px';
+        valBox.style.border = '1px solid #cbd5e1';
+        valBox.style.borderRadius = '6px';
+        valBox.style.background = '#f8fafc';
+        valBox.style.fontSize = '14px';
+        valBox.style.minHeight = '36px';
+        cloned.replaceWith(valBox);
       }
     });
+
+    const origCanvas = source.querySelector('#signature-pad');
+    const cloneCanvas = clone.querySelector('#signature-pad');
+    if (origCanvas && cloneCanvas) {
+      const img = document.createElement('img');
+      img.src = origCanvas.toDataURL('image/png');
+      img.style.width = '100%';
+      img.style.maxHeight = '140px';
+      img.style.objectFit = 'contain';
+      img.style.border = '1px solid #cbd5e1';
+      img.style.borderRadius = '6px';
+      img.style.background = '#ffffff';
+      cloneCanvas.replaceWith(img);
+    }
+
+    wrapper = document.createElement('div');
+    wrapper.dir = 'rtl';
+    wrapper.style.width = '794px';
+    wrapper.style.padding = '24px';
+    wrapper.style.background = '#ffffff';
+    wrapper.style.color = '#1f2937';
+    wrapper.style.fontFamily = 'Arial, "Segoe UI", sans-serif';
+    wrapper.style.position = 'fixed';
+    wrapper.style.top = '0';
+    wrapper.style.right = '0';
+    wrapper.style.opacity = '0.01';
+    wrapper.style.pointerEvents = 'none';
+    wrapper.style.zIndex = '9999';
+    wrapper.appendChild(clone);
+    document.body.appendChild(wrapper);
+
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    await new Promise(r => setTimeout(r, 300));
+
+    await html2pdf().set({
+      margin: [6, 6, 6, 6],
+      filename: `תצהיר-קבר-מכפלה-${name}.pdf`,
+      image: { type: 'jpeg', quality: 0.95 },
+      html2canvas: {
+        scale: 1.5,
+        useCORS: true,
+        allowTaint: true,
+        backgroundColor: '#ffffff',
+        scrollX: 0,
+        scrollY: 0,
+        width: 794,
+        windowWidth: 794
+      },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+    }).from(wrapper).save();
+  } catch (err) {
+    alert('שגיאה ביצירת ה-PDF: ' + (err && err.message ? err.message : err));
+  } finally {
+    if (wrapper) wrapper.remove();
+    btn.disabled = false;
+    btn.textContent = origBtnText;
+  }
+}); 
   </script>
 </body>
 </html>
