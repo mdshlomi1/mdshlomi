@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>הצהרה ובקשה לקבורה בקבר מכפלה – בית העלמין שלומי</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    * { box-sizing: border-box; letter-spacing: normal; word-spacing: normal; }
+    body {
+      font-family: Arial, "Segoe UI", sans-serif;
+      background-color: #f4f6f8;
+      margin: 0;
+      padding: 16px;
+      color: #1f2937;
+      line-height: 1.55;
+      direction: rtl;
+      text-align: right;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 28px 24px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    #pdf-content {
+      direction: rtl;
+      text-align: right;
+    }
+    h1 {
+      font-size: 20px;
+      text-align: center;
+      margin: 0 0 6px;
+      color: #111827;
+    }
+    .subtitle {
+      text-align: center;
+      font-size: 14px;
+      color: #4b5563;
+      margin-bottom: 22px;
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 12px;
+    }
+    h2 {
+      font-size: 16px;
+      margin: 22px 0 8px;
+      color: #111827;
+      border-right: 4px solid #1d4ed8;
+      padding-right: 8px;
+    }
+    .field-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .field {
+      flex: 1 1 220px;
+      display: flex;
+      flex-direction: column;
+    }
+    .field label {
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 4px;
+      color: #374151;
+    }
+    .field input[type="text"],
+    .field input[type="date"],
+    .field input[type="tel"] {
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 15px;
+      width: 100%;
+    }
+    .radio-group {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      margin: 10px 0 14px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+    }
+    .radio-group label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .info-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin: 10px 0;
+      font-size: 14px;
+    }
+    ul, ol {
+      margin: 6px 0 10px;
+      padding-right: 20px;
+    }
+    li { margin-bottom: 6px; }
+    .sig-box { margin-top: 12px; }
+    canvas#signature-pad {
+      border: 2px dashed #94a3b8;
+      border-radius: 8px;
+      background: #ffffff;
+      width: 100%;
+      height: 150px;
+      touch-action: none;
+      display: block;
+    }
+    .sig-actions {
+      margin-top: 6px;
+      display: flex;
+      justify-content: flex-start;
+    }
+    .btn-clear {
+      background: #e5e7eb;
+      color: #111827;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .office-only {
+      margin-top: 22px;
+      padding: 12px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      border-radius: 6px;
+      font-size: 13px;
+      color: #4b5563;
+    }
+    .condolence {
+      text-align: center;
+      font-weight: bold;
+      margin: 22px 0 8px;
+      color: #1f2937;
+    }
+    .instructions-box {
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin: 22px 0 14px;
+      font-size: 14px;
+      color: #1e3a8a;
+    }
+    .instructions-box strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .btn {
+      display: inline-block;
+      text-align: center;
+      padding: 14px 18px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+    }
+    .btn-pdf { background-color: #1d4ed8; color: #ffffff; }
+    .btn-whatsapp { background-color: #16a34a; color: #ffffff; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="pdf-content">
+      <h1>הצהרה ובקשה לקבורה בקבר מכפלה – בית העלמין שלומי</h1>
+      <div class="subtitle">מועצה דתית שלומי</div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="applicantName">אני, החתום/ה מטה:</label>
+          <input type="text" id="applicantName" placeholder="שם מלא" />
+        </div>
+        <div class="field">
+          <label for="applicantId">ת.ז.:</label>
+          <input type="text" id="applicantId" placeholder="מספר תעודת זהות" />
+        </div>
+        <div class="field">
+          <label for="relation">קרבה לנפטר/ת:</label>
+          <input type="text" id="relation" placeholder="לדוגמה: בן/בת, בעל/אישה" />
+        </div>
+      </div>
+
+      <p style="margin: 12px 0 8px;"><strong>מבקש/ת לקבור את יקירנו, המנוח/ה:</strong></p>
+      <div class="field-row">
+        <div class="field">
+          <label for="deceasedName">שם המנוח/ה:</label>
+          <input type="text" id="deceasedName" placeholder="שם מלא" />
+        </div>
+        <div class="field">
+          <label for="deceasedId">ת.ז.:</label>
+          <input type="text" id="deceasedId" placeholder="מספר תעודת זהות" />
+        </div>
+        <div class="field">
+          <label for="deathDate">תאריך פטירה:</label>
+          <input type="date" id="deathDate" />
+        </div>
+      </div>
+      <p style="margin: 4px 0 12px;">בקבורה זוגית (קבר מכפלה) בבית העלמין שלומי.</p>
+
+      <h2>רכישת חלקת קבר עתידית (בחיים) ליד הנפטר/ת</h2>
+      <p style="margin: 6px 0;">האם אתם מעוניינים לרכוש מראש את המקום הנוסף מעל הנפטר/ת (עבור בן/בת זוג או בן משפחה אחר, בקבורת מכפלה בלבד)?</p>
+      <div class="radio-group">
+        <label><input type="radio" name="buyFuture" value="כן" /> כן</label>
+        <label><input type="radio" name="buyFuture" value="לא" /> לא</label>
+      </div>
+
+      <div class="field" style="margin-bottom: 12px;">
+        <label for="futureBuyerName">במידה שכן, נא לרשום את השם המלא שעבורו נרכשת חלקת הקבורה מעל:</label>
+        <input type="text" id="futureBuyerName" placeholder="השם המלא של הרוכש/ת" />
+      </div>
+
+      <div class="info-box">
+        <strong>חשוב לדעת לגבי הרוכש והמשלם:</strong> שם הרוכש לא חייב להיות זהה לשם המשלם בפועל – בהחלט ייתכן שמישהו מקרבת המשפחה של הנפטר/ת ישלם את התשלום בפועל (למשל בהעברה בנקאית, צ'ק או מזומן). עם זאת, חשוב שיהיה ברור על שם מי נרשמת החלקה, ואם המשלם שונה מהרוכש – כדאי לציין זאת באסמכתא שתשלחו.
+      </div>
+
+      <div class="info-box">
+        <strong>חשוב לדעת על התשלום (במידה ובחרתם לרכוש):</strong>
+        <ul>
+          <li><strong>תעריף:</strong> 3,431 ₪ לתושב שלומי | 5,147 ₪ לתושב חוץ</li>
+          <li><strong>מועד התשלום:</strong> יש להסדיר את התשלום תוך 30 יום ממועד הפטירה</li>
+          <li><strong>שימו לב:</strong> על פי החוק, איננו מחויבים לשמור את המקום מעבר ל-30 יום. אם התשלום לא יוסדר בזמן, נהיה רשאים למכור את החלקה או לקבור בה נפטר אחר</li>
+          <li><strong>איך משלמים?</strong>
+            <ul>
+              <li>במזומן או בצ'ק במשרדי המועצה הדתית</li>
+              <li>בהעברה בנקאית: בנק מזרחי, סניף 442, חשבון 230861, על שם: מועצה דתית שלומי פיתוח</li>
+            </ul>
+          </li>
+          <li><strong>אישור תשלום:</strong> לאחר התשלום, יש לשלוח את האסמכתא (אישור ההעברה/קבלה) בצירוף צילום תעודת זהות של הרוכש/ת לוואטסאפ / נייד: 054-8848766</li>
+        </ul>
+      </div>
+
+      <h2>הנחיות חשובות להקמת מצבה</h2>
+      <p style="margin: 6px 0;">אנא העבירו את הפרטים הבאים לקבלן המצבות שתבחרו:</p>
+      <ol>
+        <li><strong>אגרת ביסוס מצבה:</strong> לפני תחילת העבודה, יש לשלם למועצה הדתית אגרת ביסוס בסך 500 ₪. ללא תשלום האגרה לא יינתן אישור להקמת המצבה.</li>
+        <li><strong>מידות המצבה:</strong> יש לעדכן את הקבלן כי מדובר בקבר מכפלה. במקרה שבו לא נרכשה החלקה העליונה, המידות התקניות לבניית המצבה הן: 70×70 ס"מ, בגובה 70 ס"מ.</li>
+      </ol>
+
+      <h2>תעודת פטירה</h2>
+      <p style="margin: 6px 0;">משרד הפנים שולח את תעודת הפטירה בדואר לכתובת הנפטר/ת תוך כחודש מיום הפטירה. (ניתן גם להגיש בקשה ולקבל את התעודה באופן מקוון באתר משרד הפנים או באזור האישי הממשלתי).</p>
+
+      <h2>אישור וחתימה</h2>
+      <div class="field-row">
+        <div class="field">
+          <label for="signDate">תאריך:</label>
+          <input type="date" id="signDate" />
+        </div>
+        <div class="field">
+          <label for="phone">מספר נייד:</label>
+          <input type="tel" id="phone" placeholder="05X-XXXXXXX" />
+        </div>
+      </div>
+
+      <div class="sig-box">
+        <label style="font-size:13px;font-weight:bold;display:block;margin-bottom:4px;">חתימת המבקש/ת (חתמו עם האצבע או העכבר במסגרת):</label>
+        <canvas id="signature-pad"></canvas>
+        <div class="sig-actions">
+          <button type="button" class="btn-clear" id="clear-sig">נקה חתימה</button>
+        </div>
+      </div>
+
+      <div class="office-only">
+        <strong>אישור קבלת המסמך (למילוי ע"י משרד המועצה הדתית בלבד):</strong><br />
+        שם עובד/ת המשרד: ________________________ &nbsp;&nbsp; חתימה: _________________
+      </div>
+
+      <div class="condolence">משתתפים בצערכם הכבד. תנוחמו מן השמיים.</div>
+    </div>
+
+    <div class="instructions-box">
+      <strong>חשוב לפני השליחה בוואטסאפ:</strong>
+      <ol>
+        <li>לחצו קודם על <strong>הורדת הטופס החתום כ-PDF</strong> כדי לשמור את הקובץ בטלפון (בתיקיית ההורדות).</li>
+        <li>לאחר מכן לחצו על <strong>שלח בוואטסאפ</strong> לפתיחת השיחה מול המועצה.</li>
+        <li>בשיחה שנפתחה, לחצו על סימן ה<strong>+</strong> או <strong>אטב הצירוף</strong> ובחרו את קובץ ה-PDF שירד.</li>
+      </ol>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn btn-pdf" id="download-pdf">1. הורדת הטופס החתום כ-PDF</button>
+      <a class="btn btn-whatsapp" id="send-whatsapp" target="_blank" rel="noopener"
+         href="https://wa.me/972548848766?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%9E%D7%A6%D7%95%D7%A8%D7%A3%20%D7%94%D7%98%D7%95%D7%A4%D7%A1%20%D7%94%D7%97%D7%AA%D7%95%D7%9D%20%D7%9C%D7%A7%D7%91%D7%95%D7%A8%D7%94%20%D7%91%D7%A7%D7%91%D7%A8%20%D7%9E%D7%9B%D7%A4%D7%9C%D7%94.%20%D7%94%D7%95%D7%A8%D7%93%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%A7%D7%95%D7%91%D7%A5%20%D7%94-PDF%20%D7%9C%D7%98%D7%9C%D7%A4%D7%95%D7%9F%20%D7%95%D7%90%D7%A0%D7%99%20%D7%9E%D7%A6%D7%A8%D7%A3%20%D7%90%D7%95%D7%AA%D7%95%20%D7%9B%D7%A2%D7%AA.">
+        2. שלח בוואטסאפ (לצירוף הקובץ שירד)
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('signature-pad');
+    const ctx = canvas.getContext('2d');
+    let drawing = false;
+
+    function resizeCanvas() {
+      const ratio = Math.max(window.devicePixelRatio || 1, 1);
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      canvas.width = rect.width * ratio;
+      canvas.height = rect.height * ratio;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      ctx.lineWidth = 2;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#111827';
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    function startDraw(e) {
+      e.preventDefault();
+      drawing = true;
+      const pos = getPos(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    }
+
+    function moveDraw(e) {
+      if (!drawing) return;
+      e.preventDefault();
+      const pos = getPos(e);
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    }
+
+    function endDraw() { drawing = false; }
+
+    canvas.addEventListener('mousedown', startDraw);
+    canvas.addEventListener('mousemove', moveDraw);
+    window.addEventListener('mouseup', endDraw);
+    canvas.addEventListener('touchstart', startDraw, { passive: false });
+    canvas.addEventListener('touchmove', moveDraw, { passive: false });
+    canvas.addEventListener('touchend', endDraw);
+
+    document.getElementById('clear-sig').addEventListener('click', () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    });
+
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('signDate').value = today;
+
+    document.getElementById('download-pdf').addEventListener('click', async () => {
+      const btn = document.getElementById('download-pdf');
+      const source = document.getElementById('pdf-content');
+      const name = (document.getElementById('deceasedName').value || 'חתום').trim();
+
+      btn.disabled = true;
+      const origBtnText = btn.textContent;
+      btn.textContent = 'מייצר PDF...';
+
+      let wrapper = null;
+      try {
+        const clone = source.cloneNode(true);
+        clone.querySelectorAll('.sig-actions').forEach(el => el.remove());
+
+        // העתקת ערכי שדות טקסט/תאריך/טלפון לטקסט קבוע בעותק כדי שיופיעו ב-PDF
+        const origInputs = source.querySelectorAll('input');
+        const cloneInputs = clone.querySelectorAll('input');
+        origInputs.forEach((orig, idx) => {
+          const cloned = cloneInputs[idx];
+          if (!cloned) return;
+          if (orig.type === 'radio') {
+            cloned.checked = orig.checked;
+          } else {
+            const valBox = document.createElement('div');
+            valBox.textContent = orig.value || '—';
+            valBox.style.padding = '8px 10px';
+            valBox.style.border = '1px solid #cbd5e1';
+            valBox.style.borderRadius = '6px';
+            valBox.style.background = '#f8fafc';
+            valBox.style.fontSize = '14px';
+            valBox.style.minHeight = '36px';
+            cloned.replaceWith(valBox);
+          }
+        });
+
+        // המרת החתימה לתמונה כדי שלא תיחתך או תצא ריקה
+        const origCanvas = source.querySelector('#signature-pad');
+        const cloneCanvas = clone.querySelector('#signature-pad');
+        if (origCanvas && cloneCanvas) {
+          const img = document.createElement('img');
+          img.src = origCanvas.toDataURL('image/png');
+          img.style.width = '100%';
+          img.style.maxHeight = '140px';
+          img.style.objectFit = 'contain';
+          img.style.border = '1px solid #cbd5e1';
+          img.style.borderRadius = '6px';
+          img.style.background = '#ffffff';
+          cloneCanvas.replaceWith(img);
+        }
+
+        wrapper = document.createElement('div');
+        wrapper.dir = 'rtl';
+        wrapper.style.width = '794px';
+        wrapper.style.padding = '24px';
+        wrapper.style.background = '#ffffff';
+        wrapper.style.color = '#1f2937';
+        wrapper.style.fontFamily = 'Arial, "Segoe UI", sans-serif';
+        wrapper.style.position = 'fixed';
+        wrapper.style.left = '-9999px';
+        wrapper.style.top = '0';
+        wrapper.appendChild(clone);
+        document.body.appendChild(wrapper);
+
+        await html2pdf().set({
+          margin: [6, 6, 6, 6],
+          filename: `תצהיר-קבר-מכפלה-${name}.pdf`,
+          image: { type: 'jpeg', quality: 0.95 },
+          html2canvas: {
+            scale: 1.5,
+            useCORS: true,
+            allowTaint: true,
+            scrollX: 0,
+            scrollY: 0,
+            width: 794,
+            windowWidth: 794
+          },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        }).from(wrapper).save();
+      } finally {
+        if (wrapper) wrapper.remove();
+        btn.disabled = false;
+        btn.textContent = origBtnText;
+      }
+    });
+  </script>
+</body>
+</html>
