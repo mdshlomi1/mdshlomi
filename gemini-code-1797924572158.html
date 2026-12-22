@@ -367,7 +367,9 @@
 document.getElementById('download-pdf').addEventListener('click', async () => {
   const btn = document.getElementById('download-pdf');
   const source = document.getElementById('pdf-content');
-  const name = (document.getElementById('deceasedName').value || 'חתום').trim();
+  const name = (document.getElementById('deceasedName').value || 'חתום')
+    .trim()
+    .replace(/[\\/:*?"<>|]/g, '');
 
   if (typeof html2pdf === 'undefined') {
     alert('ספריית יצירת ה-PDF לא נטענה. רענני את הדף ונסה שוב.');
@@ -383,26 +385,38 @@ document.getElementById('download-pdf').addEventListener('click', async () => {
     const clone = source.cloneNode(true);
     clone.querySelectorAll('.sig-actions').forEach(el => el.remove());
 
-    const origInputs = source.querySelectorAll('input');
-    const cloneInputs = clone.querySelectorAll('input');
+    // המרת שדות טקסט/תאריך/טלפון לתיבות טקסט קבועות
+    const origInputs = Array.from(source.querySelectorAll('input:not([type="radio"])'));
+    const cloneInputs = Array.from(clone.querySelectorAll('input:not([type="radio"])'));
     origInputs.forEach((orig, idx) => {
       const cloned = cloneInputs[idx];
       if (!cloned) return;
-      if (orig.type === 'radio') {
-        cloned.checked = orig.checked;
-      } else {
-        const valBox = document.createElement('div');
-        valBox.textContent = orig.value || '—';
-        valBox.style.padding = '8px 10px';
-        valBox.style.border = '1px solid #cbd5e1';
-        valBox.style.borderRadius = '6px';
-        valBox.style.background = '#f8fafc';
-        valBox.style.fontSize = '14px';
-        valBox.style.minHeight = '36px';
-        cloned.replaceWith(valBox);
-      }
+      const valBox = document.createElement('div');
+      valBox.textContent = orig.value || '—';
+      valBox.style.padding = '8px 10px';
+      valBox.style.border = '1px solid #cbd5e1';
+      valBox.style.borderRadius = '6px';
+      valBox.style.background = '#f8fafc';
+      valBox.style.fontSize = '14px';
+      valBox.style.minHeight = '36px';
+      cloned.replaceWith(valBox);
     });
 
+    // המרת בחירת רדיו לטקסט ברור ב-PDF
+    const selectedRadio = source.querySelector('input[name="buyFuture"]:checked');
+    const radioGroup = clone.querySelector('.radio-group');
+    if (radioGroup) {
+      const radioText = document.createElement('div');
+      radioText.textContent = 'בחירה: ' + (selectedRadio ? selectedRadio.value : 'לא סומן');
+      radioText.style.padding = '8px 10px';
+      radioText.style.border = '1px solid #cbd5e1';
+      radioText.style.borderRadius = '6px';
+      radioText.style.background = '#f8fafc';
+      radioText.style.fontWeight = 'bold';
+      radioGroup.replaceWith(radioText);
+    }
+
+    // המרת החתימה לתמונה
     const origCanvas = source.querySelector('#signature-pad');
     const cloneCanvas = clone.querySelector('#signature-pad');
     if (origCanvas && cloneCanvas) {
@@ -434,14 +448,14 @@ document.getElementById('download-pdf').addEventListener('click', async () => {
     document.body.appendChild(wrapper);
 
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-    await new Promise(r => setTimeout(r, 300));
+    await new Promise(r => setTimeout(r, 350));
 
     await html2pdf().set({
       margin: [6, 6, 6, 6],
-      filename: `תצהיר-קבר-מכפלה-${name}.pdf`,
-      image: { type: 'jpeg', quality: 0.95 },
+      filename: `tatzhir-kvurat-michpala-${name || 'signed'}.pdf`,
+      image: { type: 'jpeg', quality: 0.92 },
       html2canvas: {
-        scale: 1.5,
+        scale: 1,
         useCORS: true,
         allowTaint: true,
         backgroundColor: '#ffffff',
